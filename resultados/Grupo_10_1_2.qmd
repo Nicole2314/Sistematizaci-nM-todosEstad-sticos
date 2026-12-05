@@ -1,0 +1,164 @@
+---
+title: "Grupo_10_1_2"
+format: html
+editor: visual
+Integrantes:
+Flores Ore Nicole
+---
+
+1.  **Los paquetes y el dataset para esta sesión**
+
+    Utilizaremos la función *install.packages()* para instalar el paquete *tidyverse* y la función library para cargar los paquetes *tidyverse, rio y here.*
+
+    ```{r}
+    install.packages("tidyverse")
+    install.packages("janitor")
+    ```
+
+```{r}
+library(tidyverse)
+library(janitor)
+library(rio)
+library(here)
+```
+
+Para la demostración del proceso de inspección y limpieza de datos usaremos un dataset que contiene información de pacientes con tiroides.
+
+El cógido es el siguiente:
+
+```{r}
+data_tiroides=import(here("data_tiroides","tiroides.csv"))
+```
+
+2.  **El objeto tibble (tbl)**
+
+    Antes de la inspección y limpieza de datos convertimos el dataframe *data_tiroides* a un obejto tibble.
+
+    ```{r}
+    data_tiroides_1 = as_tibble(data_tiroides)
+    class(data_tiroides_1)
+    ```
+
+3.  **Inspección y realización de limpieza de datos**
+
+    **3.1. El número de variables y observaciones**
+
+    ```{r}
+    dim(data_tiroides_1)
+    ```
+
+El pimero es el número de observaciones y el segundo el número de columnas (variables).
+
+Las funciones str() y glimpe() muestra información adicional, incluyendo los nombres de las variables y muestra de tipos de datos.
+
+```{r}
+str(data_tiroides_1)
+```
+
+```{r}
+glimpse(data_tiroides_1)
+```
+
+**4.2. Corrigiendo los nombres de variables**
+
+```{r}
+data_tiroides_2 =clean_names(data_tiroides_1)
+```
+
+Para constratar. Estos son los nombres de variables antes de aplicar la función *clean_names().*
+
+```{r}
+names(data_tiroides_1)
+```
+
+Lo siguiente son después de aplicar la función clean_names().
+
+```{r}
+names(data_tiroides_2)
+```
+
+Cambiar el nombre de las variables : t, n y m.
+
+La estructura del código para realizar el cambio del nombre de variables.
+
+```{r}
+data_tiroides_3 = rename(data_tiroides_2,
+                         tumor = t,
+                         ganglios = n,
+                         metastasis = m)
+```
+
+Cambiamos las variables *t a tumor, n a ganglios y m a metastasis.*
+
+4.3. Eliminando columnas o fils vacías
+
+```{r}
+data_tiroides_3 = mutate_if(data_tiroides_3, is.character, list(~na_if(.,  "" )))
+```
+
+```{r}
+head(data_tiroides_3)
+```
+
+Para remover columnas y flias vacias.
+
+```{r}
+data_tiroides_4 = data_tiroides_3 |> remove_empty (which = c("rows", "cols"))
+```
+
+4.4. Corrigiendo errores de tipeo o valores invalidos
+
+```{r}
+data_tiroides_4 |> count(genero) # Cambia de variables categórica 
+```
+
+```{r}
+data_tiroides_4 |>
+  select(where(is.character)) |>
+  summary()
+```
+
+```{r}
+data_tiroides_4 |> 
+  select(where(is.character)) |> 
+  lapply(table)
+```
+
+Primero se realiza una copia antes de hacer las correcciones.
+
+```{r}
+data_tiroides_4 = data_tiroides_4 |>  mutate (fumador_orig = fumador, historia_fumador_orig = historia_fumador,
+historia_radioterapia_orig = historia_radioterapia,
+  recurrencia_orig = recurrencia) 
+```
+
+Vamos a reemplazar los Sí = Si en las categorías fumador, historia_fumador, historia_radioterapia y recurrencia.
+
+```{r}
+data_tiroides_5 = data_tiroides_4 |> mutate(fumador = case_when(fumador_orig == "Sí" ~ "Si",
+                                                                TRUE ~fumador_orig))
+```
+
+```{r}
+data_tiroides_5 <- data_tiroides_5 |>
+  mutate(
+    historia_fumador = case_when(
+      historia_fumador_orig == "Sí" ~ "Si",
+      TRUE ~ historia_fumador_orig
+    ),
+    historia_radioterapia = case_when(
+      historia_radioterapia_orig == "Sí" ~ "Si",
+      TRUE ~ historia_radioterapia_orig
+    ),
+    recurrencia = case_when(
+      recurrencia_orig == "Sí" ~ "Si",
+      TRUE ~ recurrencia_orig
+    )
+  )
+```
+
+Comparar
+
+```{r}
+table(data_tiroides_5$fumador, useNA = "ifany")
+```
