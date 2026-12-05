@@ -1,1 +1,96 @@
+# Metodología estadística
 
+## 1. Descripción general
+
+Durante el ciclo académico se desarrollaron diferentes procedimientos de análisis estadístico utilizando RStudio y documentos reproducibles en formato Quarto (.qmd), con la finalidad de organizar, procesar, analizar e interpretar bases de datos relacionadas con el área de la salud.
+
+## 2. Bases de datos utilizadas
+
+- tiroides.csv: información clínica y patológica de pacientes con cáncer de tiroides.
+- s13_hemodialisis.csv: información clínica y laboratorial simulada de pacientes en hemodiálisis.
+- s14_glucosa_circun.csv: información demográfica, antropométrica y bioquímica relacionada con el síndrome metabólico.
+
+## 3. Inspección y limpieza de datos
+
+Se realizó la importación de las bases de datos, identificación de variables, revisión de observaciones, corrección de nombres, identificación de valores faltantes, eliminación de filas y columnas vacías y recodificación de variables categóricas.
+
+## 4. Estadística descriptiva
+
+Se aplicaron medidas de resumen para describir las características de las poblaciones estudiadas:
+
+- Frecuencias absolutas y relativas.
+- Media y mediana.
+- Desviación estándar.
+- Rango intercuartílico.
+- Tablas descriptivas.
+
+## 5. Visualización de datos
+
+Se utilizaron representaciones gráficas para facilitar la exploración e interpretación de las variables:
+
+- Gráficos de barras.
+- Histogramas de frecuencias y densidad.
+- Diagramas de cajas y bigotes.
+- Gráficos de barras agrupadas.
+- Dendrogramas.
+- Gráficos de datos faltantes e imputados.
+
+## 6. Cálculo del tamaño de muestra
+
+Se desarrolló el cálculo del tamaño de muestra para estimar una proporción, considerando como antecedente una investigación sobre recurrencia del cáncer de tiroides.
+
+## 7. Estadística inferencial
+
+Se aplicaron procedimientos estadísticos para evaluar hipótesis y asociaciones entre variables:
+
+- Prueba de Chi-cuadrado de bondad de ajuste.
+- Regresión logística binaria.
+- Análisis univariado mediante gtsummary.
+- Estimación de Odds Ratio (OR).
+- Intervalos de confianza al 95 %.
+- Interpretación de valores p.
+
+## 8. Machine Learning
+
+Se aplicaron métodos de aprendizaje no supervisado para identificar grupos de participantes con características clínicas similares:
+
+- Estandarización de variables cuantitativas.
+- Cálculo de distancias euclidianas.
+- Agrupamiento jerárquico mediante el método de Ward.
+- Representación mediante dendrogramas.
+- Método del codo.
+- Algoritmo K-Means.
+
+## 9. Imputación múltiple de datos
+
+Se utilizó el paquete MICE para el tratamiento de datos faltantes, mediante los siguientes procedimientos:
+
+- Identificación y visualización de valores perdidos.
+- Comparación de participantes con y sin datos faltantes.
+- Imputación mediante Predictive Mean Matching (PMM).
+- Imputación mediante regresión logística.
+- Generación de 20 conjuntos de datos imputados.
+- Exploración y comparación de datos observados e imputados.
+- Regresión logística multivariada posterior a la imputación.
+
+## 10. Herramientas utilizadas
+
+- R y RStudio.
+- Quarto.
+- GitHub.
+- tidyverse.
+- rio.
+- here.
+- janitor.
+- ggplot2.
+- gtsummary.
+- finalfit.
+- flextable.
+- factoextra.
+- cluster.
+- mice.
+- ggmice.
+
+## 11. Reproducibilidad
+
+Los procedimientos estadísticos se encuentran documentados en archivos Quarto, organizados en el repositorio de GitHub junto con las bases de datos, materiales de clase, resultados y representaciones gráficas correspondientes.
